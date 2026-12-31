@@ -29,3 +29,9 @@
 > $design 图 1 是原商品，图 2 和图 3 是候选主图。比较实物还原、光影和缩略图识别度，选一张并指出最值得改的一处。先不改图。
 
 内置生图会消耗 Codex 额度。精确包装、交易数字、长中文和严格字体属性需另行核对。取舍示例见[问题诊断](why.md)。
+
+## 指定原稿复测
+
+> $design 只读指定的双11主图，用同版商品和赠品重新设计礼盒舞台。不要改 Figma。先核对原稿的件数和脚注，再比较三个创意，只生成胜出的一张。与原稿、旧版同宽并排，看缩略图、正标和底部说明，标明待核项。
+
+查找用[版式特征](references/profiles.md)。要设计新方向看[创意推演](references/creative-direction.md)与[品牌案例](references/brand-library.md)。商品版本见[身份核对](references/product-fidelity.md)，长文案见[中文规则](references/typography.md)。完整主图按[对照评分](references/review.md)核算。脚本不负责画图或识字。

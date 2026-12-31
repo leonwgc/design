@@ -88,3 +88,7 @@
 | 58 | [临时用一下的文件](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=5358-11565) | 23 | 800×800 (21) · 1220×697 (1) | [样1](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=7497-1455) | 临时页。红金节庆参考、独立图片与挂件选项并存，分辨备选关系，不能当已确认售卖组合。 |
 | 59 | [派样主图](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=3441-19124) | 47 | 800×800 (44) · 431×538 (1) | [样1](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=4201-1320) · [样2](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=3778-3604) | 白底居中突出试用规格，左右分放章和领取条件。深蓝底带收口，检查小样与正装身份。 |
 | 60 | [cny喜羊羊](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=8345-6588) | 100 | 800×800 (70) · 750×1000 (30) | [样1](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=8462-28728) · [样2](https://www.figma.com/design/Ean43c5qoOjg2rBgw9shDf?node-id=8367-7629) | 层叠雪坡、边角红灯笼与暖色底栏。仅借节庆疏密，联名素材及赠品须当期确认。 |
+
+## 逐节点补充
+
+全清单已补充可检索的[文字量、细字、赠品与价格线索](profiles.md)，支持按页面风格和指定节点的结构相似度缩小范围。全量指所有索引节点的结构检查，视觉核对仍须打开具体原稿。
