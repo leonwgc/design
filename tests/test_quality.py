@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = ROOT / "ecommerce-image" / "references"
+REFS = ROOT / "design" / "references"
 sys.path.insert(0, str(REFS.parent / "scripts"))
 from find_board import key, matches, url
 

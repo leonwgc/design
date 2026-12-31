@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "ecommerce-image"
+SKILL = ROOT / "design"
 
 
 def check(root=ROOT):
@@ -12,9 +12,9 @@ def check(root=ROOT):
     entry = folder / "SKILL.md"
     interface = (folder / "agents/openai.yaml").read_text()
     errors = []
-    if not re.search(r"^name: ecommerce-image$", entry.read_text(), re.M):
+    if not re.search(r"^name: design$", entry.read_text(), re.M):
         errors.append("Unexpected skill name")
-    if "default_prompt:" not in interface or "$ecommerce-image" not in interface:
+    if "default_prompt:" not in interface or "$design" not in interface:
         errors.append("Invalid invocation")
     docs = list(root.rglob("*.md"))
     edges = {}
