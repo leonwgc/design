@@ -1,4 +1,7 @@
 interface:
   display_name: "电商摄影与活动设计"
-  short_description: "只用 Codex 内置生图制作商品主图、详情和活动套图，对照实拍与模板验收"
+  short_description: "用商品照片做主图、换背景、按参考改稿，也可只评审、写提示词或检查更新"
   default_prompt: "用 $design 根据商品实拍和风格参考制作一张主图，仅用 Codex 内置生图，核对商品、件数和文字。"
+
+policy:
+  allow_implicit_invocation: true

@@ -61,7 +61,7 @@ def build(path, files):
             entry = zipfile.ZipInfo(name, (2020, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            z.writestr(entry, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            z.writestr(entry, raw, compress_type=zipfile.ZIP_STORED)
     return verify(path, files)
 
 
@@ -109,7 +109,9 @@ def publish(package, files, desktop, backups):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--desktop", type=Path, default=Path.home() / "Desktop")
-    parser.add_argument("--check", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true")
+    group.add_argument("--pin", action="store_true", help="生成待审查的版本摘要，不发布")
     args = parser.parse_args()
     for command in (["tests/check.py"], ["-m", "unittest", "discover", "-s", "tests"]):
         subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True)
@@ -118,6 +120,14 @@ def main():
         package = Path(d) / "design.zip"
         checksum = build(package, files)
         print("design", files["design/VERSION"].decode().strip(), len(files), "files", checksum)
+        pin = {"repository_id": 1519066480, "version": files["design/VERSION"].decode().strip(),
+               "file": "design.zip", "sha256": checksum,
+               "manifest_sha256": digest(files[MANIFEST])}
+        record = ROOT / "release.json"
+        if args.pin:
+            record.write_bytes((json.dumps(pin, indent=2) + "\n").encode())
+            return
+        require(json.loads(record.read_bytes()) == pin, "版本或发行摘要与源文件不一致")
         if not args.check:
             print(publish(package, files, args.desktop.expanduser(),
                           Path.home() / "Documents" / "design-release-backups"))

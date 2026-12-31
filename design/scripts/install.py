@@ -43,7 +43,7 @@ def valid_name(name):
     if len(parts) == 3 and parts[1] not in ("agents", "scripts", "references"):
         return False
     if len(parts) == 2:
-        return parts[1] in {"SKILL.md", "README.md", "VERSION", "MANIFEST.json", "why.md"}
+        return parts[1] in {"SKILL.md", "README.md", "VERSION", "MANIFEST.json", "why.md", "updates.md"}
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}\.(md|tsv|py|yaml)", parts[-1]):
         return False
     return not re.match(r"(con|prn|aux|nul|com[0-9]|lpt[0-9])\.", parts[-1])
@@ -61,6 +61,8 @@ def validate(payload, docs=None):
     meta = json.loads(payload["MANIFEST.json"].decode("utf-8"), object_pairs_hook=unique)
     require(isinstance(meta, dict) and meta.get("name") == "design", "清单身份错误")
     number = version(payload["VERSION"])
+    if number >= (2, 1, 0):
+        require({"scripts/update.py", "updates.md"} <= payload.keys(), "缺少版本工具")
     require(meta.get("version") == ".".join(map(str, number)), "版本不符")
     expected = {k: digest(v) for k, v in payload.items() if k != "MANIFEST.json"}
     require(meta.get("files") == expected, "文件有本地改动或校验失败，保留原状")
@@ -229,7 +231,7 @@ def main():
         print(install(args.zip, home, Path.home() / ".agents" / "skills", args.install))
     except (ValueError, OSError, zipfile.BadZipFile, RuntimeError) as exc:
         parser.exit(1, f"未完成安装，请核对原因和备份。{exc}\n")
-    print("安装完成后在下一轮或新对话输入 $design，只做自检时不要调用生图。")
+    print("安装后可在下一轮或新对话说「只写一条商品主图提示词，不要生成图片」。")
 
 
 if __name__ == "__main__":
