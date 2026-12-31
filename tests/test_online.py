@@ -121,6 +121,25 @@ class OnlineTests(unittest.TestCase):
 
 
 class LanguageTests(unittest.TestCase):
+    def test_public_install_and_upgrade_docs(self):
+        primary = ("README.md", "INSTALL.md", "design/README.md",
+                   "distribution/安装说明.txt", "distribution/使用教程.md")
+        for name in (*primary, "design/updates.md", "distribution/版本说明.md",
+                     "distribution/常用生图指令.md"):
+            with self.subTest(name=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"私有(?:仓库|期|状态)|仓库为私有|公开发布后")
+                if name in primary:
+                    opening = text[:650]
+                    for phrase in ("无需 GitHub 账号", "一句话安装", "一句话升级",
+                                   "帮我安装 https://github.com/leonwgc/design 里的 design Skill",
+                                   "升级 design"):
+                        self.assertIn(phrase, opening)
+                if name in ("README.md", "INSTALL.md", "distribution/安装说明.txt"):
+                    self.assertIn("https://github.com/leonwgc/design/releases/latest/download/design.zip",
+                                  text)
+                    self.assertIn("安装这个 Skill", text)
+
     def test_natural_examples_and_routing(self):
         docs = [ROOT / "README.md", ROOT / "design/README.md", *list((ROOT / "distribution").glob("*"))]
         for p in docs:

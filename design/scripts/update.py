@@ -118,7 +118,7 @@ def main():
     try:
         print(run(args.mode, home, Path.home() / ".agents" / "skills"))
     except (URLError, TimeoutError):
-        parser.exit(1, "官方稳定版暂不可访问（私有、限流或网络异常）。请用可信的离线 ZIP。\n")
+        parser.exit(1, "暂时无法访问官方稳定版。请稍后重试，或使用可信来源的离线 ZIP。\n")
     except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"未完成，请核对本地状态和备份。{exc}\n")
 

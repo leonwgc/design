@@ -1,7 +1,7 @@
 {
   "repository_id": 1519066480,
-  "version": "2.1.0",
+  "version": "2.1.1",
   "file": "design.zip",
-  "sha256": "e0e0f5bf1f9ee1f0ab96f97c15a0bd78caab8f7b2f427d12f1dd3f00fd591e66",
-  "manifest_sha256": "302cc16df9e2f2b4d276ceef26e0264d708f5252999612c438265ea0ac7854cf"
+  "sha256": "e959b46143223d504d456f636667412a9d8a6fde750fde4afa5c60f14d40f245",
+  "manifest_sha256": "672b5f555bfb27821df51f21ab833a2600ec93466f7b536586f7fb431f71fc33"
 }

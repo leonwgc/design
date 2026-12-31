@@ -1,8 +1,26 @@
 # 安装、升级和只查版本
 
-首选请求是「帮我安装 https://github.com/leonwgc/design 里的 design Skill」。已安装可说「升级 design」「查看 design 版本」「检查 design 更新，先别安装」。这是给 Codex 的操作指引，不是注册好的系统命令。没有自动识别时，补充「请先读取仓库根目录 INSTALL.md，按里面的官方稳定版流程处理」。
+**无需 GitHub 账号。** 打开能联网、能访问本机文件的 Codex，复制下面对应的一句话发送即可。
 
-**私有仓库不能匿名读取。** 当前没有仓库权限的收件人请用可信提供者给的完整 ZIP，直接拖入 Codex 说「安装这个 Skill」。本机需要运行 Python 3.9+，写入时可能需要授权。详见[本地安装说明](distribution/安装说明.txt)。不要将用户引向另一同名仓库。
+## 一句话安装
+
+```text
+帮我安装 https://github.com/leonwgc/design 里的 design Skill
+```
+
+## 一句话升级
+
+```text
+升级 design
+```
+
+有新版时先备份再升级。版本和文件都一致时跳过，发现本地修改时保留原文件。只想查版本可以说「查看 design 版本」或「检查 design 更新，先别安装」。
+
+**也可以用 ZIP 安装或升级。** [下载最新版 design.zip](https://github.com/leonwgc/design/releases/latest/download/design.zip)，把完整文件拖进 Codex，说「安装这个 Skill」。如果读不到附件，就提供文件的本地路径。
+
+本机需要 Python 3.9+，写入时可能需要授权。无需自己开终端或提供令牌。早期版本不支持在线升级时也可以使用 ZIP。[查看完整离线步骤](distribution/安装说明.txt)
+
+如果 Codex 没有识别安装请求，补充「请先读取 https://github.com/leonwgc/design/blob/master/INSTALL.md，按官方稳定版流程安装 design」。
 
 ## 给 Codex 的首次在线安装步骤
 

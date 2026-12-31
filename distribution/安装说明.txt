@@ -1,17 +1,31 @@
-design · Mac / Windows 本地安装或升级
+design · Mac / Windows 安装与升级
 
-把 design.zip 拖入 Codex 桌面客户端对话，说一句
-安装这个 Skill
+无需 GitHub 账号，无需手动解压或打开终端。直接在 Codex 对话中发送对应的一句话。
 
+一句话安装
+帮我安装 https://github.com/leonwgc/design 里的 design Skill
+
+一句话升级
+升级 design
+
+有新版时先备份再升级。同版且文件一致时跳过，本地有修改时保留原状。
+只查本地版本可以说「查看 design 版本」。只查新版可以说「检查 design 更新，先别安装」。
+
+在线安装需要联网。若 Codex 没有识别请求，请让它按以下说明处理
+https://github.com/leonwgc/design/blob/master/INSTALL.md
+
+用 ZIP 安装或升级
+https://github.com/leonwgc/design/releases/latest/download/design.zip
+把完整的 design.zip 拖入 Codex，说「安装这个 Skill」。
 如果当前客户端看不到附件，请把完整本地路径发给能访问该文件的 Codex。例如
 安装这个 Skill，文件在 /Users/你的用户名/Desktop/design.zip
 安装这个 Skill，文件在 C:\Users\你的用户名\Desktop\design.zip
-不需要 GitHub 账号、手动解压或打开终端。客户端必须能读取本地文件和运行本机命令，写入个人 Skill 目录时可能需要你授权。只安装来自可信发送者的包。清单用于检测损坏，不证明发布者身份。
+本机需有可用的 Python 3.9+。客户端必须能读取本地文件并运行命令，写入个人 Skill 目录时可能需要你授权。只安装来自可信发送者的包。清单用于检测损坏，不证明发布者身份。
 
-以下给正在处理安装请求的 Codex
+以下仅供 Codex 处理用户指定的本地 ZIP。在线安装请按上面的 INSTALL.md 操作。
 
 1. 仅在用户要求安装或升级时执行。找到用户实际指定的 ZIP，确认可读。先用只读方式列成员并阅读根目录说明和 design/scripts/install.py。对照用户指定来源。有外部 SHA-256 时先核对整包。禁止联网取代附件、批量解压或运行未知指令。
-2. 优先用可用的 Python 3.9+，包括客户端可用的本地运行时。使用 zipfile 只读取唯一的精确成员 design/scripts/install.py，确认是普通文件且大小低于 256 KiB，与 design/MANIFEST.json 的 files 中 scripts/install.py 的 SHA-256 对应，审查后保存到新建的私有临时目录。不得按 ZIP 自带路径写文件。所有参数用独立路径参数传递，不把路径拼成脚本。无可用运行时应明确报告，不能声称已安装。
+2. 优先用可用的 Python 3.9+，包括客户端可用的本地运行时。使用 zipfile 只读取唯一的精确成员 design/scripts/install.py，确认是普通文件且大小低于 256 KiB，与 design/MANIFEST.json 的 files 中 scripts/install.py 的 SHA-256 对应，审查后保存到新建的仅当前用户可访问的临时目录。不得按 ZIP 自带路径写文件。所有参数用独立路径参数传递，不把路径拼成脚本。无可用运行时应明确报告，不能声称已安装。
 3. 由 Codex 先运行下列检查。将占位路径换成真实绝对路径。Windows 可使用 py -3 或可用的 Python 可执行文件，参数相同。
 python3 -I -B "<临时目录>/install.py" "<实际路径>/design.zip"
 检查 ZIP 结构、文件清单、版本与四份说明，核对 CODEX_HOME（默认当前用户主目录下 .codex）的 skills/design 和个人 .agents/skills。若当前客户端另有 Skill 目录，先核对实际扫描位置及同名入口，不能另造副本。目录冲突、路径重定向、校验失败、同版异内容、降级、来源不明或本地修改时停止，告知具体原因，保留用户文件。
@@ -25,6 +39,4 @@ python3 -I -B "<临时目录>/install.py" "<实际路径>/design.zip" --install
 检查我是否已安装 design，核对版本和文件清单、重复入口，先不要修改或生图。
 请给我一条护肤品双罐棚拍提示词。只写提示词，不要生成图片。
 
-生图需要当前 Codex 会话可使用内置图像工具，可能消耗额度。读取私有 Figma 原稿另需权限。无权限时可提供获准使用的产品原片、成图和文字。安装不需要连接 Figma，也不自动同步其他设备。
-
-在线安装口令为「帮我安装 https://github.com/leonwgc/design 里的 design Skill」。这条路径要求官方仓库和稳定发行版均可匿名访问。当前私有期间用上方 ZIP 方法。在线入口见官方仓库根目录 INSTALL.md。安装后说「查看 design 版本」可离线核对，说「检查 design 更新」只读检查，需要安装新版时说「升级 design」。无授权不会自行更新。
+生图需要当前 Codex 会话可使用内置图像工具，可能消耗额度。读取受限 Figma 原稿另需权限。无权限时可提供获准使用的产品原片、成图和文字。安装不需要连接 Figma，也不自动同步其他设备。

@@ -1,30 +1,26 @@
 # design
 
-用 Codex 内置生图做商品主图、活动海报和同系列套图。安装后，上传商品照片，直接用日常语言描述需求即可，不需要前缀。生图和改稿会消耗 Codex 额度，无需另配图像服务密钥。
+用 Codex 内置生图制作商品主图、活动海报和系列套图。装好后上传商品照，直接说「帮我做一张电商主图」。
+
+**无需 GitHub 账号。** 打开能联网、能访问本机文件的 Codex，复制下面对应的一句话发送即可。
 
 ## 一句话安装
-
-**当前仓库为私有。** 没有仓库权限时，请向提供者取得完整的 `design.zip`，拖入 Codex 并说「安装这个 Skill」。这条路径无需 GitHub 账号。
-
-以下在线口令要求官方仓库和稳定发布能够匿名读取。私有期间请使用 ZIP。
 
 ```text
 帮我安装 https://github.com/leonwgc/design 里的 design Skill
 ```
 
-**手里已有 `design.zip`？** 把完整压缩包拖进 Codex，发送「安装这个 Skill」。如果客户端读不到附件，附上 ZIP 的本地路径即可。安装需要本机 Python 3.9 或更高版本，写入时可能需要确认权限。[安装说明](distribution/安装说明.txt)
-
 ## 一句话升级
-
-装好支持在线更新的版本且稳定版可匿名访问时，说下面这句话。有新版时先备份再升级，版本和文件都一致时跳过。
 
 ```text
 升级 design
 ```
 
-只读可以说「查看 design 版本」或「检查 design 更新，先别安装」。若没有自动识别，请说「请读取已安装的电商摄影与活动设计 Skill，按其中的版本流程检查更新」。[在线流程与备用方式](INSTALL.md)
+有新版时先备份再升级。版本和文件都一致时跳过，发现本地修改时保留原文件。只想查版本可以说「查看 design 版本」或「检查 design 更新，先别安装」。
 
-早期离线版或无法联网时，把新版 `design.zip` 拖进 Codex，同样说「安装这个 Skill」。[查看版本说明](distribution/版本说明.md)
+**也可以用 ZIP 安装或升级。** [下载最新版 design.zip](https://github.com/leonwgc/design/releases/latest/download/design.zip)，把完整文件拖进 Codex，说「安装这个 Skill」。如果读不到附件，就提供文件的本地路径。
+
+安装需要本机可用的 Python 3.9+，写入个人 Skill 目录时可能需要授权。生图需要 Codex 内置生图权限，会消耗相应额度。无需额外配置图像服务密钥。[安装与升级说明](INSTALL.md) · [使用教程](distribution/使用教程.md) · [版本说明](distribution/版本说明.md)
 
 ## 常用生图指令
 
@@ -72,7 +68,7 @@
 
 > 请先读取 design/SKILL.md。图 1 是在售商品，图 2 只参考光线。做一张方形主图，把正标和瓶肩留清楚，不加宣传字。只用 Codex 内置生图，完成后对照原图确认件数和包装。
 
-安装后可以直接说需求。需要安装时用下文的完整版 ZIP，保留版本清单。不要把整个仓库放入扫描目录。
+在其他项目也想使用时，按上面的一句话安装步骤操作。不要把整个仓库放入扫描目录。
 
 ## 查找参考
 
@@ -103,20 +99,16 @@ python3 -B design/scripts/find_board.py 大白罐 1100g --similar 6398:28570 --d
 | 双11三波、11.03 底栏、赠品、标记、对比图 | [丝塔芙活动规则](design/references/campaign.md) |
 | 评审和修正 | [逐图验收](design/references/review.md) · [常见问题](design/why.md) |
 
-本仓库交付位图。需要可编辑 Figma 图层时沿用 [design-work](https://github.com/leonwgc/design-work) 的独立流程。私有画板链接依赖原账号权限，仓库未复制设计原图、实际交易表或人物素材。
+本仓库交付位图。需要可编辑 Figma 图层时沿用 [design-work](https://github.com/leonwgc/design-work) 的独立流程。安装和使用 Skill 无需访问 Figma。打开受限画板仍需相应权限，仓库不含设计原图、实际交易表或人物素材。
 
 ## 维护
 
 只改一处权威规则，正文按条件引用。修改前确认上游版本、可见画板和历史修订是否仍适用。更新后运行 `python3 -B tests/check.py` 与 `python3 -B -m unittest discover -s tests`（Python 3.9+），用本机 skill-creator 的 `quick_validate.py` 校验 `design`，再走读对应[行为场景](tests/scenarios.md)。静态检查不代表视觉验收。
 
-## 交付给其他人
+### 分享给其他人
 
-个人使用的收件人无需 GitHub 账号。拖入完整 design.zip 并说「安装这个 Skill」。参考[安装或升级](distribution/安装说明.txt)、[使用教程](distribution/使用教程.md)、[常用指令](distribution/常用生图指令.md)、[版本说明](distribution/版本说明.md)。客户端需能读附件、运行本机 Python 3.9+ 并获得必要写权限。版本清单检测损坏，不是发布者签名。只安装可信来源。
-
-维护时遵循[升级流程](AGENTS.md)。修改版本与说明，运行 `python3 -B tools/release.py`。这一个命令会运行离线回归、打包、在隔离目录逐项解压对比并备份旧版，最后替换桌面 design.zip。只做检查请加 `--check`。脚本不安装 Skill，不监听文件变化，不触发网络或 Git 操作。清单由构建时生成。解压后仅一个 design/，旁边四份中文说明；禁止再次嵌套仓库目录。
+直接分享[仓库首页](https://github.com/leonwgc/design)或[最新版 ZIP](https://github.com/leonwgc/design/releases/latest/download/design.zip)。无需登录 GitHub。离线安装前请确认文件来源可信，可对照[对应版本的发布记录](https://github.com/leonwgc/design/releases)核验 SHA-256。详见[压缩包安装说明](distribution/安装说明.txt)。
 
 ### 正式版维护
 
-发布人先更新三段式版本号与四份说明，运行 `python3 -B tools/release.py --pin` 生成待审查的 [release.json](release.json)。再运行 `python3 -B tools/release.py` 验证并更新桌面包。只有正式版本号文件随获准变更推到 master，或维护者手动触发时，[发布工作流](.github/workflows/release.yml)才会运行。它会重新测试、比对整包摘要、检查标签和已有发布，验证单一草稿附件后再发布，最后下载复验。相同提交和摘要不重发，冲突和未完成草稿保留供检查。不要删除标签或覆盖已有附件来修复错误。
-
-[稳定发布列表](https://github.com/leonwgc/design/releases)的可见性与仓库一致。私有期可在授权范围内使用 ZIP；不能通过匿名安装访问私有内容。当前设计资料和历史公开前需另行确认发布权限。
+按[升级流程](AGENTS.md)更新三段式版本号与四份说明，运行 `python3 -B tools/release.py --pin` 生成待审查的 [release.json](release.json)。再运行 `python3 -B tools/release.py` 验证并更新桌面包。只有正式版本号文件随获准变更推到 master，或维护者手动触发时，[发布工作流](.github/workflows/release.yml)才会运行。它会重新测试、比对整包摘要、检查标签和已有发布，验证单一草稿附件后再发布，最后下载复验。相同提交和摘要不重发，冲突和未完成草稿保留供检查。不要删除标签或覆盖已有附件来修复错误。
