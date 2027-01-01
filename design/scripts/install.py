@@ -63,6 +63,24 @@ def validate(payload, docs=None):
     number = version(payload["VERSION"])
     if number >= (2, 1, 0):
         require({"scripts/update.py", "updates.md"} <= payload.keys(), "缺少版本工具")
+    if number >= (2, 2, 0):
+        require({"references/revisions.md", "references/creative-direction.md",
+                 "references/product-fidelity.md", "references/failure-cases.md"} <= payload.keys(),
+                "缺少改稿或验收指南")
+    if number >= (2, 3, 0):
+        require({"references/merchandising.md", "references/strategy.md",
+                 "references/seasonal.md", "references/production.md",
+                 "scripts/batch.py", "scripts/viewport.py"} <= payload.keys(),
+                "缺少电商策划指南或批量与展示检查工具")
+    if number >= (2, 4, 0):
+        require({"references/ideas.tsv", "references/seasonal.md", "references/comparison.md",
+                 "scripts/ideas.py", "scripts/compare.py"} <= payload.keys(),
+                "缺少创意库或对照检查工具")
+    if number >= (2, 5, 0):
+        require({"references/refinement.md", "references/measurements.md",
+                 "scripts/pixels.py"} <= payload.keys(), "缺少精修或像素检查资源")
+    if number >= (2, 6, 0):
+        require("references/selection.md" in payload, "缺少候选复评指南")
     require(meta.get("version") == ".".join(map(str, number)), "版本不符")
     expected = {k: digest(v) for k, v in payload.items() if k != "MANIFEST.json"}
     require(meta.get("files") == expected, "文件有本地改动或校验失败，保留原状")

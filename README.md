@@ -58,6 +58,40 @@
 
 精确包装、价格和密集小字可能在生成时改变，投放前请对照原稿核实。[更多指令](distribution/常用生图指令.md) · [使用教程](distribution/使用教程.md)
 
+## 2.5.0 专业精修与智能质检
+
+[六种模式与包装核实](design/references/refinement.md)覆盖快速试样、日常出图、精修、严格保真、创意探索与局部修改。按本轮指令控制数量，比较候选先查不能妥协的条件。可对指定 PNG [提取颜色、测反差和检查框外像素](design/references/measurements.md)。测量只读，不能代替打开原图辨认包装。
+
+| 想做什么 | 直接说 |
+|---|---|
+| [104 个场景中选构图](design/references/seasonal.md) | 年货节三件商品做竖版，排除火车和列车，给我三个空间不同的方案，先不出图 |
+| [筛选竞品](design/references/comparison.md) | 图 1 是我方，其他是竞品。只比较同价带、同活动阶段的同类搜索首图，列出排除理由 |
+| [检查 A/B](design/references/comparison.md) | 只计划把浅蓝背景改深蓝。核对两稿有没有改到商品占比、价格、道具或文案 |
+| [核实本地交付](design/references/merchandising.md) | 按原计划逐款核对输出目录，找出缺失、空文件和换名字重复交付的图片 |
+
+工具在本地工作。竞品及 A/B 核算依据看图后填写的观察记录。批量检查在指定目录后才会读取列出的文件，不读取店铺后台或自动投放。
+
+## 从策划到整套交付
+
+上传同款商品的正面、细节、使用图和已确认的规格表，可以说「做一套 4 张商品轮播，再规划 3 屏详情页。详情页先别出图」。轮播按购买问题分工，详情页按阅读顺序衔接。只给实拍也可先规划，缺少依据的功能和数据不会补写成卖点。
+
+| 需求 | 可以直接说 |
+|---|---|
+| 品牌与竞品 | 图 1 是品牌规范，图 2 到 4 是同类搜索图。指出我们的差异化方向，先不出图 |
+| 节日创意 | 用春节归家的主题给三个镜头，用品牌常规色，避开礼盒堆叠。只给方案 |
+| 后期分开制作 | 只要空舞台，左边放高瓶，右边放矮罐。留出标题和投影空间，另给摆放说明 |
+| 手机展示 | 根据这张真实页面截图，检查商品、标题和购买条件有没有被裁切或挡住 |
+| A/B 对照 | 现用主图作 A，只做 B。只调背景明度，其余元素保持一致 |
+| 批量出图 | 青款和白款各做一张首图，仅青款再加一张开盖细节。按款列出完成和待补项 |
+
+先看[使用教程](distribution/使用教程.md)或[常用生图指令](distribution/常用生图指令.md)。指定版本请使用经核对的完整 ZIP。在线最新版以实际发布结果为准。
+
+## 多图与局部修改
+
+上传同一张海报的彩稿和线稿，可以直接说「帮我优化这两张图，场景以彩稿为准，各自保留画幅」。只想改一张时说「只去掉线稿里的行李箱，彩稿不动」。对商品版本、容量和活动数字有冲突的地方会单独标明。
+
+「优化」默认保留主题与构图。「换个创意」可以重新安排空间。「按线稿上色」请另附实物或色样。继续修改时可指定「回到第二版」，保留原稿和已确认稿。详见[多图与改稿](design/references/revisions.md)。
+
 ## 进阶参考
 
 [使用手册](design/README.md) · [Skill 入口](design/SKILL.md) · [全文件索引](design/references/atlas.md) · [天猫画板导览](design/references/art-direction.md) · [活动规范](design/references/campaign.md) · [研究依据](design/references/sources.md) · [回归示例](tests/scenarios.md)
@@ -84,12 +118,17 @@ python3 -B design/scripts/find_board.py 大白罐 1100g --similar 6398:28570 --d
 
 ## 交付标准
 
-每张图先找到当前同类稿。按相同浏览尺寸和原尺寸逐项对照，商品、摄影、商业表达、构图、色彩、文字任一退步就修。没有可核对的基准或仍有关键差异时，只交付待核预览。不能用总分盖过单项退步。生成结果有随机性，验收结论只对看过的版本有效。
+先按相同浏览尺寸和原尺寸对照基准。完整商品主图保留六项百分制，其他专项可以叠加检查。脚本只核算填写的观察结果。未核实的关键信息、漏检或单项退步都会阻止通过。仅对可修问题返工，每张最多修正两轮。生成结果有随机性，验收结论只对看过的版本有效。
+
+例如在仓库根目录运行 `python3 -B design/scripts/review.py --template poster line edit series` 可查看双稿局部修改的检查项。[验收规则](design/references/review.md)说明如何核算。
 
 ## 按用途选入口
 
 | 想做什么 | 看哪里 |
 |---|---|
+| 商品轮播、详情分屏、购买顾虑、多款出图 | [图序与证据](design/references/merchandising.md) · [批量核对工具](design/scripts/batch.py) |
+| 品牌规范、竞品、A/B 对照、节日主题 | [品牌与对照](design/references/strategy.md) · [节日与创意](design/references/seasonal.md) |
+| 空背景、独立素材、手机端裁切与遮挡 | [交付方式和坐标示例](design/references/production.md) · [矩形检查工具](design/scripts/viewport.py) |
 | 新提案与跨品牌研究 | [创意选择](design/references/creative-direction.md) · [九个品牌案例](design/references/brand-library.md) |
 | 精确保真与密集文字 | [商品身份](design/references/product-fidelity.md) · [中文排版](design/references/typography.md) |
 | 同题复测与失败定位 | [20 个真实画板](tests/benchmark.md) · [返工方法](design/references/failure-cases.md) · [评分核算](design/references/review.md) |
@@ -112,3 +151,7 @@ python3 -B design/scripts/find_board.py 大白罐 1100g --similar 6398:28570 --d
 ### 正式版维护
 
 按[升级流程](AGENTS.md)更新三段式版本号与四份说明，运行 `python3 -B tools/release.py --pin` 生成待审查的 [release.json](release.json)。再运行 `python3 -B tools/release.py` 验证并更新桌面包。只有正式版本号文件随获准变更推到 master，或维护者手动触发时，[发布工作流](.github/workflows/release.yml)才会运行。它会重新测试、比对整包摘要、检查标签和已有发布，验证单一草稿附件后再发布，最后下载复验。相同提交和摘要不重发，冲突和未完成草稿保留供检查。不要删除标签或覆盖已有附件来修复错误。
+
+## 2.6.1 视觉辨析与候选复评
+
+例如“瓶子像贴上去的，先说怎么分辨原因，不改图”或“只看这三张现稿，换序复评，说明有没有稳定首选”。主图可用 --panel 核对两轮记录，不增加生成次数。详见[辨析与复评](design/references/selection.md)。

@@ -1,4 +1,5 @@
 """No real home, network, Git configuration or Codex installs are used."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -32,6 +33,86 @@ class InstallTests(unittest.TestCase):
 
     def apply(self, path=None):
         return install.install(path or self.path, self.home, self.agents, True)
+
+    def test_revision_guide_required_since_220_only(self):
+        payload, _ = install.read_package(self.path)
+        meta = json.loads(payload["MANIFEST.json"])
+        name = "references/revisions.md"
+        del payload[name], meta["files"][name]
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        with self.assertRaisesRegex(ValueError, "缺少改稿"):
+            install.validate(payload)
+        payload["VERSION"] = b"2.1.1\n"
+        meta["version"] = "2.1.1"
+        meta["files"]["VERSION"] = install.digest(payload["VERSION"])
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        self.assertEqual(install.validate(payload), (2, 1, 1))
+
+    def test_commerce_resources_required_only_from_230(self):
+        payload, _ = install.read_package(self.path)
+        resources = ("references/merchandising.md", "references/strategy.md",
+                     "references/seasonal.md", "references/production.md",
+                     "scripts/batch.py", "scripts/viewport.py")
+        for name in resources:
+            with self.subTest(name=name):
+                broken = dict(payload)
+                meta = json.loads(payload["MANIFEST.json"])
+                del broken[name], meta["files"][name]
+                broken["MANIFEST.json"] = json.dumps(meta).encode()
+                with self.assertRaisesRegex(ValueError, "缺少电商"):
+                    install.validate(broken)
+        meta = json.loads(payload["MANIFEST.json"])
+        for name in resources:
+            del payload[name], meta["files"][name]
+        payload["VERSION"] = b"2.2.0\n"
+        meta["version"] = "2.2.0"
+        meta["files"]["VERSION"] = install.digest(payload["VERSION"])
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        self.assertEqual(install.validate(payload), (2, 2, 0))
+
+    def test_creative_resources_required_since_240(self):
+        payload, _ = install.read_package(self.path)
+        resources = ("references/ideas.tsv", "references/comparison.md",
+                     "scripts/ideas.py", "scripts/compare.py")
+        for name in resources:
+            with self.subTest(name=name):
+                broken = dict(payload)
+                meta = json.loads(payload["MANIFEST.json"])
+                del broken[name], meta["files"][name]
+                broken["MANIFEST.json"] = json.dumps(meta).encode()
+                with self.assertRaisesRegex(ValueError, "缺少创意库"):
+                    install.validate(broken)
+        meta = json.loads(payload["MANIFEST.json"])
+        for name in resources:
+            del payload[name], meta["files"][name]
+        payload["VERSION"] = b"2.3.0\n"
+        meta["version"] = "2.3.0"
+        meta["files"]["VERSION"] = install.digest(payload["VERSION"])
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        self.assertEqual(install.validate(payload), (2, 3, 0))
+
+    def test_250_rejects_missing_measurement_resources(self):
+        for name in ("scripts/pixels.py", "references/refinement.md", "references/measurements.md"):
+            payload, _ = install.read_package(self.path)
+            meta = json.loads(payload["MANIFEST.json"])
+            del payload[name], meta["files"][name]
+            payload["MANIFEST.json"] = json.dumps(meta).encode()
+            with self.assertRaisesRegex(ValueError, "缺少精修"):
+                install.validate(payload)
+
+    def test_selection_guide_required_from_260(self):
+        payload, _ = install.read_package(self.path)
+        meta = json.loads(payload["MANIFEST.json"])
+        name = "references/selection.md"
+        del payload[name], meta["files"][name]
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        with self.assertRaisesRegex(ValueError, "缺少候选复评指南"):
+            install.validate(payload)
+        payload["VERSION"] = b"2.5.0\n"
+        meta["version"] = "2.5.0"
+        meta["files"]["VERSION"] = install.digest(payload["VERSION"])
+        payload["MANIFEST.json"] = json.dumps(meta).encode()
+        self.assertEqual(install.validate(payload), (2, 5, 0))
 
     def upgrade(self):
         copy = self.root / "source"
